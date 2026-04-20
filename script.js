@@ -1,68 +1,75 @@
-const audio = document.getElementById("audio");
-const playPauseBtn = document.getElementById("playPause");
-const muteBtn = document.getElementById("mute");
-const volumeSlider = document.getElementById("volume");
-const currentTimeEl = document.getElementById("currentTime");
-const durationEl = document.getElementById("duration");
-const forwardBtn = document.getElementById("forward");
-const backwardBtn = document.getElementById("backward");
+// Get audio player elements
+const musicPlayer = document.getElementById("audio");
+const playButton = document.getElementById("playPause");
+const muteButton = document.getElementById("mute");
+const volumeControl = document.getElementById("volume");
+const timeDisplay = document.getElementById("currentTime");
+const totalTimeDisplay = document.getElementById("duration");
+const skipForwardButton = document.getElementById("forward");
+const skipBackButton = document.getElementById("backward");
 
-// Play / Pause
-playPauseBtn.addEventListener("click", () => {
-  if (audio.paused) {
-    audio.play();
-    playPauseBtn.textContent = "Pause";
+// Flag to track if audio is ready
+let isAudioLoaded = false;
+
+// Toggle play and pause
+playButton.addEventListener("click", () => {
+  if (musicPlayer.paused) {
+    musicPlayer.play();
+    playButton.textContent = "Pause";
   } else {
-    audio.pause();
-    playPauseBtn.textContent = "Play";
+    musicPlayer.pause();
+    playButton.textContent = "Play";
   }
 });
 
-// Volume Control
-volumeSlider.addEventListener("input", () => {
-  audio.volume = volumeSlider.value;
+// Handle volume changes
+volumeControl.addEventListener("input", () => {
+  musicPlayer.volume = volumeControl.value;
 });
 
-// Mute / Unmute
-muteBtn.addEventListener("click", () => {
-  audio.muted = !audio.muted;
-  muteBtn.textContent = audio.muted ? "Unmute" : "Mute";
+// Mute functionality
+muteButton.addEventListener("click", () => {
+  musicPlayer.muted = !musicPlayer.muted;
+  muteButton.textContent = musicPlayer.muted ? "Unmute" : "Mute";
 });
 
-// Skip Forward
-forwardBtn.addEventListener("click", () => {
-  audio.currentTime += 5;
+// Skip forward 5 seconds
+skipForwardButton.addEventListener("click", () => {
+  musicPlayer.currentTime += 5;
 });
 
-// Skip Backward
-backwardBtn.addEventListener("click", () => {
-  audio.currentTime -= 5;
+// Skip back 5 seconds
+skipBackButton.addEventListener("click", () => {
+  musicPlayer.currentTime -= 5;
 });
 
-// Format time
-function formatTime(time) {
-  const minutes = Math.floor(time / 60);
-  const seconds = Math.floor(time % 60)
+// Helper function to convert seconds to MM:SS format
+function convertToTimeFormat(seconds) {
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60)
     .toString()
     .padStart(2, "0");
-  return `${minutes}:${seconds}`;
+  return `${mins}:${secs}`;
 }
 
-audio.addEventListener("loadedmetadata", () => {
-  if (!isNaN(audio.duration)) {
-    durationEl.textContent = formatTime(audio.duration);
+// When audio metadata is loaded
+musicPlayer.addEventListener("loadedmetadata", () => {
+  if (!isNaN(musicPlayer.duration)) {
+    totalTimeDisplay.textContent = convertToTimeFormat(musicPlayer.duration);
+    isAudioLoaded = true;
   }
 });
 
-audio.addEventListener("timeupdate", () => {
-  currentTimeEl.textContent = formatTime(audio.currentTime);
-
-  // Ensure duration eventually updates
-  if (durationEl.textContent === "0:00" && !isNaN(audio.duration)) {
-    durationEl.textContent = formatTime(audio.duration);
+// Update current time as audio plays
+musicPlayer.addEventListener("timeupdate", () => {
+  timeDisplay.textContent = convertToTimeFormat(musicPlayer.currentTime);
+  
+  // Fallback in case duration wasn't set initially
+  if (totalTimeDisplay.textContent === "0:00" && !isNaN(musicPlayer.duration)) {
+    totalTimeDisplay.textContent = convertToTimeFormat(musicPlayer.duration);
   }
 });
 
-// Set default volume
-audio.volume = 0.5;
-volumeSlider.value = 0.5;
+// Set initial volume to 50%
+musicPlayer.volume = 0.5;
+volumeControl.value = 0.5;
