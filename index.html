@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Custom Audio Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="player">
+        <h2>Muziki Lab Audio Player</h2>
+
+        <audio id="audio">
+            <source src="audio.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button id="playPause">Play</button>
+            <button id="mute">Mute</button>
+            <button id="backward">⏪ 5s</button>
+            <button id="forward">5s ⏩</button>
+        </div>
+
+        <!-- Volume -->
+        <div class="volume">
+            <label>Volume:</label>
+            <input type="range" id="volume" min="0" max="1" step="0.01">
+        </div>
+
+        <!-- Time Display -->
+        <div class="time">
+            <span id="currentTime">0:00</span> /
+            <span id="duration">0:00</span>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
